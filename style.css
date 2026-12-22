@@ -1,24 +1,13 @@
 
-/* =================================
+/* =====================================
    1. GLOBAL STYLING
-================================= */
+===================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #080b14;
-    color: #ffffff;
-    overflow-x: hidden;
-}
-
-html {
-    scroll-padding-top: 90px;
 }
 
 :root {
@@ -29,13 +18,24 @@ html {
     --text: #b8becd;
 }
 
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: white;
+    overflow-x: hidden;
+}
 
-/* =================================
+html {
+    scroll-padding-top: 90px;
+}
+
+
+/* =====================================
    2. NAVIGATION BAR
-================================= */
+===================================== */
 
 header {
-    background: rgba(13, 18, 32, 0.95);
+    background: rgba(13, 18, 32, 0.96);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -53,6 +53,8 @@ header {
 .logo {
     font-size: 30px;
     font-weight: bold;
+    color: white;
+    text-decoration: none;
 }
 
 .logo span {
@@ -65,7 +67,7 @@ header {
     gap: 25px;
 }
 
-.navbar a {
+.navbar a:not(.logo) {
     color: white;
     text-decoration: none;
     font-size: 15px;
@@ -83,9 +85,9 @@ header {
 }
 
 
-/* =================================
+/* =====================================
    3. HOME / HERO SECTION
-================================= */
+===================================== */
 
 .hero {
     min-height: 88vh;
@@ -156,9 +158,9 @@ header {
 }
 
 
-/* =================================
+/* =====================================
    4. BUTTONS
-================================= */
+===================================== */
 
 .buttons {
     margin-top: 35px;
@@ -175,6 +177,7 @@ header {
     font-weight: 600;
     transition: 0.3s;
     border: 1px solid var(--primary);
+    cursor: pointer;
 }
 
 .btn:hover {
@@ -194,9 +197,9 @@ header {
 }
 
 
-/* =================================
+/* =====================================
    5. COMMON SECTIONS
-================================= */
+===================================== */
 
 .section {
     padding: 90px 10%;
@@ -214,9 +217,9 @@ header {
 }
 
 
-/* =================================
+/* =====================================
    6. ABOUT SECTION
-================================= */
+===================================== */
 
 .about-box {
     max-width: 900px;
@@ -260,9 +263,9 @@ header {
 }
 
 
-/* =================================
+/* =====================================
    7. SKILLS SECTION
-================================= */
+===================================== */
 
 .skills-container {
     display: flex;
@@ -291,9 +294,9 @@ header {
 }
 
 
-/* =================================
+/* =====================================
    8. PROJECTS & CERTIFICATES
-================================= */
+===================================== */
 
 .project-container {
     display: grid;
@@ -334,9 +337,33 @@ header {
 }
 
 
-/* =================================
-   9. CONTACT SECTION
-================================= */
+/* =====================================
+   9. CERTIFICATE LINKEDIN NOTE
+===================================== */
+
+.certificate-note {
+    text-align: center;
+    color: var(--text);
+    margin-top: -30px;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.certificate-note a {
+    color: #0a8cf0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.certificate-note a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   10. CONTACT SECTION
+===================================== */
 
 .contact-box {
     max-width: 650px;
@@ -348,6 +375,12 @@ header {
     border-radius: 15px;
 }
 
+.contact-box h3 {
+    color: var(--secondary);
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
 .contact-box p {
     color: var(--text);
     margin-bottom: 22px;
@@ -355,9 +388,59 @@ header {
 }
 
 
-/* =================================
-   10. FOOTER
-================================= */
+/* =====================================
+   11. SOCIAL MEDIA BUTTONS
+===================================== */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-links .btn {
+    margin-right: 0;
+}
+
+.instagram-btn {
+    background: linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+    );
+    border: none;
+}
+
+.instagram-btn:hover {
+    background: linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+    );
+    opacity: 0.85;
+}
+
+.linkedin-btn {
+    background: #0a66c2;
+    border: 1px solid #0a66c2;
+}
+
+.linkedin-btn:hover {
+    background: #004182;
+}
+
+
+/* =====================================
+   12. FOOTER
+===================================== */
 
 footer {
     text-align: center;
@@ -368,14 +451,15 @@ footer {
 }
 
 
-/* =================================
-   11. SCROLL REVEAL ANIMATION
-================================= */
+/* =====================================
+   13. SCROLL REVEAL ANIMATION
+===================================== */
 
 .reveal {
     opacity: 0;
     transform: translateY(40px);
-    transition: all 0.8s ease;
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
 }
 
 .reveal.active {
@@ -384,9 +468,9 @@ footer {
 }
 
 
-/* =================================
-   12. BACK TO TOP BUTTON
-================================= */
+/* =====================================
+   14. BACK TO TOP BUTTON
+===================================== */
 
 #topButton {
     position: fixed;
@@ -415,9 +499,9 @@ footer {
 }
 
 
-/* =================================
-   13. RESPONSIVE DESIGN
-================================= */
+/* =====================================
+   15. RESPONSIVE DESIGN - TABLET
+===================================== */
 
 @media (max-width: 992px) {
 
@@ -438,6 +522,10 @@ footer {
     }
 }
 
+
+/* =====================================
+   16. RESPONSIVE DESIGN - MOBILE
+===================================== */
 
 @media (max-width: 768px) {
 
@@ -491,13 +579,17 @@ footer {
 }
 
 
+/* =====================================
+   17. SMALL MOBILE SCREENS
+===================================== */
+
 @media (max-width: 480px) {
 
     .navbar ul {
         gap: 12px;
     }
 
-    .navbar a {
+    .navbar a:not(.logo) {
         font-size: 13px;
     }
 
@@ -522,4 +614,5 @@ footer {
         right: 18px;
         bottom: 18px;
     }
+
 }

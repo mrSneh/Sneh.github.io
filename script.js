@@ -1,5 +1,7 @@
 
-// 1. Typing Animation
+// =====================================
+// 1. TYPING ANIMATION
+// =====================================
 
 const typingElement = document.getElementById("typing");
 
@@ -15,11 +17,14 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
+
     const currentRole = roles[roleIndex];
 
-    typingElement.textContent = currentRole.substring(0, charIndex);
+    typingElement.textContent =
+        currentRole.substring(0, charIndex);
 
     if (!deleting) {
+
         charIndex++;
 
         if (charIndex > currentRole.length) {
@@ -27,105 +32,193 @@ function typeEffect() {
             setTimeout(typeEffect, 1200);
             return;
         }
+
     } else {
+
         charIndex--;
 
         if (charIndex === 0) {
             deleting = false;
             roleIndex = (roleIndex + 1) % roles.length;
         }
+
     }
 
-    setTimeout(typeEffect, deleting ? 50 : 100);
+    setTimeout(
+        typeEffect,
+        deleting ? 50 : 100
+    );
 }
 
-typeEffect();
+if (typingElement) {
+    typeEffect();
+}
 
 
-// 2. Scroll Reveal Animation
+// =====================================
+// 2. SCROLL REVEAL ANIMATION
+// =====================================
 
 const revealElements = document.querySelectorAll(
     ".section, .project-card, .skill"
 );
 
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
+if ("IntersectionObserver" in window) {
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("active");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
         }
+    );
+
+    revealElements.forEach(element => {
+
+        element.classList.add("reveal");
+
+        observer.observe(element);
+
     });
-}, {
-    threshold: 0.15
-});
 
-revealElements.forEach(element => {
-    observer.observe(element);
-});
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("active");
+    });
+
+}
 
 
-// 3. Active Navbar Link
+// =====================================
+// 3. ACTIVE NAVBAR LINK
+// =====================================
 
-const navLinks = document.querySelectorAll(".navbar a");
+const navLinks = document.querySelectorAll(
+    ".navbar ul a"
+);
 
-window.addEventListener("scroll", () => {
+const sections = document.querySelectorAll(
+    "section[id]"
+);
+
+function updateActiveLink() {
+
     let currentSection = "";
 
-    document.querySelectorAll("section[id]").forEach(section => {
-        const sectionTop = section.offsetTop - 150;
+    sections.forEach(section => {
+
+        const sectionTop =
+            section.offsetTop - 160;
 
         if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
+
+            currentSection = section.id;
+
         }
+
     });
 
     navLinks.forEach(link => {
+
         link.classList.remove("active-link");
 
-        if (link.getAttribute("href") === "#" + currentSection) {
+        if (
+            link.getAttribute("href") ===
+            "#" + currentSection
+        ) {
+
             link.classList.add("active-link");
+
         }
+
     });
-});
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateActiveLink
+);
+
+updateActiveLink();
 
 
-// 4. Back To Top Button
+// =====================================
+// 4. BACK TO TOP BUTTON
+// =====================================
 
-const topButton = document.createElement("button");
+const topButton =
+    document.getElementById("topButton");
 
-topButton.innerHTML = "↑";
-topButton.id = "topButton";
-topButton.title = "Back to top";
+if (topButton) {
 
-document.body.appendChild(topButton);
+    window.addEventListener("scroll", () => {
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-        topButton.classList.add("show");
-    } else {
-        topButton.classList.remove("show");
-    }
-});
+        if (window.scrollY > 300) {
 
-topButton.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+            topButton.classList.add("show");
+
+        } else {
+
+            topButton.classList.remove("show");
+
+        }
+
     });
-});
+
+    topButton.addEventListener("click", () => {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+}
 
 
-// 5. Dynamic Footer Year
+// =====================================
+// 5. AUTOMATIC FOOTER YEAR
+// =====================================
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement =
+    document.getElementById("year");
+
+if (yearElement) {
+
+    yearElement.textContent =
+        new Date().getFullYear();
+
+}
 
 
-// 6. Welcome Message in Console
+// =====================================
+// 6. CONSOLE MESSAGE
+// =====================================
 
-console.log("Welcome to Sneh Mehta's Portfolio!");
-console.log("Portfolio loaded successfully.");
+console.log(
+    "Welcome to Sneh Mehta's Portfolio!"
+);
+
+console.log(
+    "Portfolio loaded successfully."
+);
+
