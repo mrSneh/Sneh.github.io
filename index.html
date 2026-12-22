@@ -1,333 +1,491 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="Official portfolio of Sneh Mehta, Software Developer and AI Enthusiast.">
+    <title>Sneh Mehta | Software Developer</title>
 
-    <title>Sneh Mehta | Software Developer & AI Enthusiast</title>
+    <meta name="description"
+        content="Sneh Mehta - B.Tech Artificial Intelligence and Data Science student, Software Developer and AI Enthusiast.">
 
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header>
-        <nav class="navbar">
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">Sneh<span>.</span></a>
 
-            <a href="#home" class="logo">Sneh<span>.</span></a>
-
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
+        <nav id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
         </nav>
+
+        <a href="assets/Sneh_Mehta_Resume.pdf"
+           class="nav-resume" download>
+            Resume <i data-lucide="download"></i>
+        </a>
+
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+        </button>
     </header>
 
 
-    <!-- HOME SECTION -->
-    <section id="home" class="hero">
+    <main>
 
-        <div class="hero-content">
+        <!-- HERO SECTION -->
+        <section class="hero section" id="home">
 
-            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+            <div class="hero-content">
 
-            <h1>
-                Hi, I'm <span>Sneh Mehta</span>
-            </h1>
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    B.Tech Student | Open to Learning
+                </div>
 
-            <h2>
-                <span id="typing"></span>
-            </h2>
+                <p class="intro">HELLO, I'M</p>
 
-            <p class="intro">
-                I am a B.Tech student passionate about
-                technology, software development and
-                artificial intelligence.
+                <h1>Sneh <span>Mehta.</span></h1>
 
-                I enjoy learning new technologies,
-                solving problems and building creative
-                digital solutions.
-            </p>
+                <h2>
+                    I'm a <span id="typing"></span><span class="cursor">|</span>
+                </h2>
 
-            <div class="buttons">
-
-                <a href="#projects" class="btn">
-                    View Projects
-                </a>
-
-                <a href="#contact" class="btn outline">
-                    Contact Me
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section">
-
-        <h2 class="section-title">
-            About <span>Me</span>
-        </h2>
-
-        <div class="about-box">
-
-            <p>
-                Hello! I'm Sneh Mehta, currently pursuing
-                B.Tech in Artificial Intelligence and
-                Data Science at Parul University.
-            </p>
-
-            <p>
-                I have an academic CGPA of 8.47 and an
-                interest in programming, artificial
-                intelligence, data analytics and
-                software development.
-            </p>
-
-            <p>
-                I am continuously improving my technical
-                skills and working towards becoming a
-                skilled software developer.
-            </p>
-
-            <div class="education">
-
-                <h3>Education</h3>
-
-                <h4>
-                    B.Tech - Artificial Intelligence
-                    & Data Science
-                </h4>
-
-                <p>Parul University</p>
-                <p>2024 - 2028</p>
-                <p>CGPA: 8.47</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="section">
-
-        <h2 class="section-title">
-            My <span>Skills</span>
-        </h2>
-
-        <div class="skills-container">
-
-            <div class="skill">C Programming</div>
-            <div class="skill">Python</div>
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">DBMS</div>
-            <div class="skill">Problem Solving</div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CERTIFICATES SECTION -->
-    <section id="certificates" class="section">
-
-        <h2 class="section-title">
-            My <span>Certificates</span>
-        </h2>
-
-        <p class="certificate-note">
-            You can check my professional certificates
-            and achievements on my
-            <a
-                href="https://www.linkedin.com/in/sneh-mehta-b5a64332a/"
-                target="_blank"
-                rel="noopener noreferrer">
-                LinkedIn profile
-            </a>.
-        </p>
-
-        <div class="project-container">
-
-            <div class="project-card">
-
-                <h3>IBM Python Certificate</h3>
-
-                <p>
-                    Certification in Python programming
-                    and its fundamentals.
+                <p class="hero-description">
+                    A passionate Artificial Intelligence and Data Science
+                    student interested in software development, Python
+                    programming and emerging technologies.
                 </p>
 
-                <span>Python</span>
+                <div class="hero-buttons">
+
+                    <a href="#projects" class="btn primary-btn">
+                        Explore My Work
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                    <a href="assets/Sneh_Mehta_Resume.pdf"
+                       class="btn secondary-btn" download>
+                        Download CV
+                        <i data-lucide="download"></i>
+                    </a>
+
+                </div>
+
+                <div class="social-links">
+
+                    <a href="https://www.linkedin.com/in/sneh-mehta-b5a64332a/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i data-lucide="linkedin"></i>
+                    </a>
+
+                    <a href="https://github.com/YOUR_GITHUB_USERNAME"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i data-lucide="github"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/_sneh.07__/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i data-lucide="instagram"></i>
+                    </a>
+
+                </div>
 
             </div>
 
-            <div class="project-card">
+            <div class="hero-image">
 
-                <h3>Pearson JavaScript</h3>
+                <div class="image-glow"></div>
 
-                <p>
-                    Certification in JavaScript
-                    fundamentals.
-                </p>
+                <div class="profile-frame">
+                    <img src="assets/profile.jpg"
+                         alt="Sneh Mehta profile photograph">
+                </div>
 
-                <span>JavaScript</span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section">
-
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
-
-        <div class="project-container">
-
-            <div class="project-card">
-
-                <h3>Portfolio Website</h3>
-
-                <p>
-                    A personal portfolio website built
-                    using HTML, CSS and JavaScript to
-                    showcase my profile, skills and work.
-                </p>
-
-                <span>HTML | CSS | JavaScript</span>
+                <div class="floating-card">
+                    <i data-lucide="code-2"></i>
+                    <div>
+                        <strong>Developer</strong>
+                        <small>Always learning</small>
+                    </div>
+                </div>
 
             </div>
 
-            <div class="project-card">
+            <a href="#about" class="scroll-down">
+                Scroll to explore
+                <i data-lucide="arrow-down"></i>
+            </a>
 
-                <h3>Car Showroom Management System</h3>
+        </section>
 
-                <p>
-                    An academic software engineering
-                    project focused on managing showroom
-                    inventory and vehicle information.
-                </p>
 
-                <span>Software Engineering</span>
+        <!-- ABOUT SECTION -->
+        <section class="section about-section" id="about">
+
+            <div class="section-heading">
+                <span class="section-label">GET TO KNOW ME</span>
+                <h2>About <span>Me</span></h2>
+                <p>A little introduction about my journey.</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-text">
+                    <h3>Building skills. Creating possibilities.</h3>
+
+                    <p>
+                        I'm Sneh Mehta, a B.Tech student specialising in
+                        Artificial Intelligence and Data Science at
+                        Parul University.
+                    </p>
+
+                    <p>
+                        I enjoy exploring technology, learning programming
+                        languages and developing practical projects.
+                        I'm continuously improving my problem-solving
+                        and development skills.
+                    </p>
+
+                    <p>
+                        My goal is to grow as a software developer and
+                        explore the possibilities of Artificial Intelligence.
+                    </p>
+                </div>
+
+                <div class="education-card">
+
+                    <div class="card-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
+                    <span class="section-label">EDUCATION</span>
+
+                    <h3>B.Tech - AI & Data Science</h3>
+
+                    <p>Parul University</p>
+
+                    <div class="education-details">
+                        <div>
+                            <small>CGPA</small>
+                            <strong>8.47</strong>
+                        </div>
+
+                        <div>
+                            <small>Graduation</small>
+                            <strong>2028</strong>
+                        </div>
+                    </div>
+
+                </div>
 
             </div>
 
-            <div class="project-card">
+        </section>
 
-                <h3>Python Projects</h3>
 
-                <p>
-                    Exploring Python programming through
-                    practical coding exercises and
-                    applications.
-                </p>
+        <!-- SKILLS SECTION -->
+        <section class="section skills-section" id="skills">
 
-                <span>Python</span>
+            <div class="section-heading">
+                <span class="section-label">WHAT I KNOW</span>
+                <h2>Technical <span>Skills</span></h2>
+                <p>Technologies and tools I'm learning and working with.</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <i data-lucide="code"></i>
+                    <h3>C Programming</h3>
+                    <p>Programming fundamentals</p>
+                </div>
+
+                <div class="skill-card">
+                    <i data-lucide="terminal"></i>
+                    <h3>Python</h3>
+                    <p>Programming and practice</p>
+                </div>
+
+                <div class="skill-card">
+                    <i data-lucide="globe"></i>
+                    <h3>HTML</h3>
+                    <p>Web page structure</p>
+                </div>
+
+                <div class="skill-card">
+                    <i data-lucide="palette"></i>
+                    <h3>CSS</h3>
+                    <p>Web styling and layouts</p>
+                </div>
+
+                <div class="skill-card">
+                    <i data-lucide="braces"></i>
+                    <h3>JavaScript</h3>
+                    <p>Web interactivity</p>
+                </div>
+
+                <div class="skill-card">
+                    <i data-lucide="database"></i>
+                    <h3>DBMS</h3>
+                    <p>Database fundamentals</p>
+                </div>
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section">
+        <!-- CERTIFICATES -->
+        <section class="section" id="certificates">
 
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
+            <div class="section-heading">
+                <span class="section-label">MY ACHIEVEMENTS</span>
+                <h2>Certificates & <span>Learning</span></h2>
+                <p>Certifications that support my learning journey.</p>
+            </div>
 
-        <div class="contact-box">
+            <div class="certificate-grid">
 
-            <h3>Let's Connect!</h3>
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <i data-lucide="award"></i>
+                    </div>
 
-            <p>
-                Feel free to connect with me for
-                professional networking and opportunities.
+                    <span>IBM</span>
+                    <h3>Python Certificate</h3>
+                    <p>Python programming certification.</p>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <i data-lucide="badge-check"></i>
+                    </div>
+
+                    <span>PEARSON</span>
+                    <h3>JavaScript Certificate</h3>
+                    <p>JavaScript certification.</p>
+                </div>
+
+            </div>
+
+            <p class="linkedin-note">
+                You can check my professional certificates and
+                achievements on my
+                <a href="https://www.linkedin.com/in/sneh-mehta-b5a64332a/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn profile.
+                </a>
             </p>
 
-            <p>
-                Email: mehtasneh712@gmail.com
-            </p>
+        </section>
 
-            <div class="social-links">
 
-                <a
-                    href="https://www.instagram.com/_sneh.07__/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn instagram-btn">
-                    Instagram
-                </a>
+        <!-- PROJECTS -->
+        <section class="section projects-section" id="projects">
 
-                <a
-                    href="https://www.linkedin.com/in/sneh-mehta-b5a64332a/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn linkedin-btn">
-                    LinkedIn
-                </a>
+            <div class="section-heading">
+                <span class="section-label">MY WORK</span>
+                <h2>Featured <span>Projects</span></h2>
+                <p>Academic and personal projects from my learning journey.</p>
+            </div>
 
-                <a
-                    href="mailto:mehtasneh712@gmail.com"
-                    class="btn">
-                    Email Me
-                </a>
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <div class="project-visual visual-one">
+                        <i data-lucide="monitor"></i>
+                    </div>
+
+                    <div class="project-content">
+
+                        <span class="project-number">PROJECT 01</span>
+
+                        <h3>Personal Portfolio Website</h3>
+
+                        <p>
+                            A responsive personal portfolio built to
+                            showcase my education, technical skills,
+                            certificates and projects.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                        <a href="https://github.com/YOUR_GITHUB_USERNAME"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link">
+                            GitHub Profile <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="project-card">
+
+                    <div class="project-visual visual-two">
+                        <i data-lucide="car-front"></i>
+                    </div>
+
+                    <div class="project-content">
+
+                        <span class="project-number">PROJECT 02</span>
+
+                        <h3>Car Showroom Inventory Management</h3>
+
+                        <p>
+                            An academic software engineering project
+                            focused on managing showroom inventory
+                            and organising vehicle information.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>Software Engineering</span>
+                            <span>DBMS</span>
+                        </div>
+
+                        <a href="https://github.com/YOUR_GITHUB_USERNAME"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link">
+                            GitHub Profile <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="project-card">
+
+                    <div class="project-visual visual-three">
+                        <i data-lucide="code-xml"></i>
+                    </div>
+
+                    <div class="project-content">
+
+                        <span class="project-number">PROJECT 03</span>
+
+                        <h3>Python Practice Projects</h3>
+
+                        <p>
+                            A collection of programming exercises and
+                            small projects created while improving
+                            my Python programming skills.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>Python</span>
+                            <span>Programming</span>
+                        </div>
+
+                        <a href="https://github.com/YOUR_GITHUB_USERNAME"
+                           target="_blank" rel="noopener noreferrer"
+                           class="project-link">
+                            GitHub Profile <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
 
             </div>
 
-        </div>
+        </section>
 
-    </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+
+            <div class="contact-box">
+
+                <span class="section-label">LET'S CONNECT</span>
+
+                <h2>Have an opportunity in mind?</h2>
+
+                <p>
+                    I'm interested in connecting with developers,
+                    learning from others and exploring opportunities
+                    in technology.
+                </p>
+
+                <a href="mailto:mehtasneh712@gmail.com"
+                   class="btn primary-btn">
+                    Get In Touch
+                    <i data-lucide="send"></i>
+                </a>
+
+                <div class="contact-socials">
+
+                    <a href="mailto:mehtasneh712@gmail.com">
+                        <i data-lucide="mail"></i>
+                        Email
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/sneh-mehta-b5a64332a/"
+                       target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="linkedin"></i>
+                        LinkedIn
+                    </a>
+
+                    <a href="https://www.instagram.com/_sneh.07__/"
+                       target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="instagram"></i>
+                        Instagram
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="footer">
 
-        <p>
-            © <span id="year"></span>
-            Sneh Mehta | All Rights Reserved.
-        </p>
+        <a href="#home" class="logo">Sneh<span>.</span></a>
+
+        <p>Designed & built by Sneh Mehta.</p>
+
+        <p>© <span id="year"></span> All rights reserved.</p>
 
     </footer>
 
 
-    <!-- BACK TO TOP BUTTON -->
-    <button
-        id="topButton"
-        title="Back to top"
-        aria-label="Back to top">
-        ↑
+    <button id="topButton" aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
     </button>
 
 
-    <!-- JAVASCRIPT FILE -->
     <script src="script.js"></script>
 
 </body>
-
 </html>

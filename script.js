@@ -1,224 +1,201 @@
 
-// =====================================
-// 1. TYPING ANIMATION
-// =====================================
+document.addEventListener("DOMContentLoaded", function () {
 
-const typingElement = document.getElementById("typing");
+    // UPDATE FOOTER YEAR
+    const year = document.getElementById("year");
 
-const roles = [
-    "Software Developer",
-    "AI Enthusiast",
-    "Python Programmer",
-    "Tech Explorer"
-];
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
 
-function typeEffect() {
+    // TYPING ANIMATION
+    const typingElement = document.getElementById("typing");
 
-    const currentRole = roles[roleIndex];
+    const words = [
+        "Software Developer",
+        "AI Enthusiast",
+        "Python Programmer",
+        "Tech Explorer"
+    ];
 
-    typingElement.textContent =
-        currentRole.substring(0, charIndex);
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
 
-    if (!deleting) {
+    function typeEffect() {
 
-        charIndex++;
+        if (!typingElement) return;
 
-        if (charIndex > currentRole.length) {
+        const currentWord = words[wordIndex];
+
+        if (deleting) {
+            charIndex--;
+        } else {
+            charIndex++;
+        }
+
+        typingElement.textContent =
+            currentWord.substring(0, charIndex);
+
+        let speed = deleting ? 45 : 90;
+
+        if (!deleting && charIndex === currentWord.length) {
             deleting = true;
-            setTimeout(typeEffect, 1200);
-            return;
-        }
-
-    } else {
-
-        charIndex--;
-
-        if (charIndex === 0) {
+            speed = 1200;
+        } else if (deleting && charIndex === 0) {
             deleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
+            wordIndex = (wordIndex + 1) % words.length;
+            speed = 350;
         }
+
+        setTimeout(typeEffect, speed);
+    }
+
+    typeEffect();
+
+
+    // MOBILE MENU
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuBtn && navLinks) {
+
+        menuBtn.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.innerHTML = isOpen
+                ? '<i data-lucide="x"></i>'
+                : '<i data-lucide="menu"></i>';
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("open");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            });
+
+        });
 
     }
 
-    setTimeout(
-        typeEffect,
-        deleting ? 50 : 100
-    );
-}
 
-if (typingElement) {
-    typeEffect();
-}
-
-
-// =====================================
-// 2. SCROLL REVEAL ANIMATION
-// =====================================
-
-const revealElements = document.querySelectorAll(
-    ".section, .project-card, .skill"
-);
-
-if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("active");
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.12
-        }
+    // SCROLL REVEAL ANIMATION
+    const revealElements = document.querySelectorAll(
+        ".section-heading, .about-text, .education-card, " +
+        ".skill-card, .certificate-card, .project-card, .contact-box"
     );
 
     revealElements.forEach(element => {
-
         element.classList.add("reveal");
-
-        observer.observe(element);
-
     });
 
-} else {
+    if ("IntersectionObserver" in window) {
 
-    revealElements.forEach(element => {
-        element.classList.add("active");
-    });
+        const observer = new IntersectionObserver(
+            function (entries, observer) {
 
-}
+                entries.forEach(entry => {
 
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
 
-// =====================================
-// 3. ACTIVE NAVBAR LINK
-// =====================================
+                });
 
-const navLinks = document.querySelectorAll(
-    ".navbar ul a"
-);
+            },
+            {
+                threshold: 0.12
+            }
+        );
 
-const sections = document.querySelectorAll(
-    "section[id]"
-);
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
 
-function updateActiveLink() {
+    } else {
 
-    let currentSection = "";
+        revealElements.forEach(element => {
+            element.classList.add("active");
+        });
 
-    sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 160;
-
-        if (window.scrollY >= sectionTop) {
-
-            currentSection = section.id;
-
-        }
-
-    });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active-link");
-
-        if (
-            link.getAttribute("href") ===
-            "#" + currentSection
-        ) {
-
-            link.classList.add("active-link");
-
-        }
-
-    });
-
-}
-
-window.addEventListener(
-    "scroll",
-    updateActiveLink
-);
-
-updateActiveLink();
+    }
 
 
-// =====================================
-// 4. BACK TO TOP BUTTON
-// =====================================
+    // BACK TO TOP
+    const topButton = document.getElementById("topButton");
 
-const topButton =
-    document.getElementById("topButton");
+    window.addEventListener("scroll", function () {
 
-if (topButton) {
-
-    window.addEventListener("scroll", () => {
-
-        if (window.scrollY > 300) {
-
+        if (window.scrollY > 350) {
             topButton.classList.add("show");
-
         } else {
-
             topButton.classList.remove("show");
-
         }
 
     });
 
-    topButton.addEventListener("click", () => {
-
+    topButton.addEventListener("click", function () {
         window.scrollTo({
-
             top: 0,
-
             behavior: "smooth"
+        });
+    });
+
+
+    // ACTIVE NAVIGATION LINK
+    const sections = document.querySelectorAll("main section[id]");
+    const navigationLinks = document.querySelectorAll(
+        ".navbar nav a"
+    );
+
+    window.addEventListener("scroll", function () {
+
+        let currentSection = "";
+
+        sections.forEach(section => {
+
+            const sectionTop = section.offsetTop - 150;
+
+            if (window.scrollY >= sectionTop) {
+                currentSection = section.getAttribute("id");
+            }
+
+        });
+
+        navigationLinks.forEach(link => {
+
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + currentSection) {
+                link.classList.add("active");
+            }
 
         });
 
     });
 
-}
 
+    // LOAD ICONS
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 
-// =====================================
-// 5. AUTOMATIC FOOTER YEAR
-// =====================================
+    console.log("Sneh's portfolio loaded successfully!");
 
-const yearElement =
-    document.getElementById("year");
-
-if (yearElement) {
-
-    yearElement.textContent =
-        new Date().getFullYear();
-
-}
-
-
-// =====================================
-// 6. CONSOLE MESSAGE
-// =====================================
-
-console.log(
-    "Welcome to Sneh Mehta's Portfolio!"
-);
-
-console.log(
-    "Portfolio loaded successfully."
-);
-
+});
